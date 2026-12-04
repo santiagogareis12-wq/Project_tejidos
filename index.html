@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tejido y Delirio | Catálogo de Tejidos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<!-- BARRA SUPERIOR -->
+<header class="header">
+    <div class="header-container">
+    <a href="index.html" class="logo">
+        <span>TEJIDO & DELIRIO</span>
+    </a>
+    <!-- Botón hamburguesa para celular -->
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+    <!-- Navegación -->
+    <nav class="nav" id="nav">
+        <ul class="nav-list">
+        <li class="nav-item dropdown">
+            <button class="nav-link dropdown-btn" id="dropdown-btn">
+            Productos <span class="arrow">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="dropdown-menu">
+            <li><a href="#" data-categoria="todos" class="filter-link active">Ver todo en Productos</a></li>
+            <li><a href="#" data-categoria="amigurumis" class="filter-link">Amigurumis</a></li>
+            <li><a href="#" data-categoria="verano" class="filter-link">Cápsula de verano</a></li>
+            <li><a href="#" data-categoria="invierno" class="filter-link">Cápsula de invierno</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </li>
+        </ul>
+    </nav>
+    </div>
+</header>
+
+<!-- CATÁLOGO -->
+<main class="main-container">
+    <div class="breadcrumb">
+    <span>Inicio</span> / <span id="categoria-actual">Todos los productos</span>
+    </div>
+
+    <!-- Grilla donde JS va a dibujar los tejidos -->
+    <section class="productos-grid" id="productos-grid">
+    <!-- Las tarjetas se generan dinámicamente desde app.js -->
+    </section>
+</main>
+
+<!-- SECCIÓN CONTACTO -->
+<footer id="contacto" class="contacto-section">
+    <h2>¿Querés encargarnos un tejido o consultar stock?</h2>
+    <p>Escribinos directamente por cualquiera de nuestros canales:</p>
+    <div class="contacto-links">
+    <a href="https://wa.me/5493364023151?text=Hola!%20Vengo%20de%20la%20web%20y%20queria%20hacer%20una%20consulta" target="_blank" class="btn-contacto whatsapp">
+        WhatsApp
+    </a>
+    <a href="https://www.instagram.com/tejidoydelirio.sn/" target="_blank" class="btn-contacto instagram">
+        @tejidoydelirio.sn
+    </a>
+    </div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
