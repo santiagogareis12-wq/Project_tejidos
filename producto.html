@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle del producto | Tejido y Delirio</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/producto.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!--misma estructura que index.html-->
+    <header class="header">
+    <div class="header-container">
+    <a href="index.html" class="logo">
+        <span>TEJIDO & DELIRIO</span>
+    </a>
+    <!-- Botón hamburguesa para celular -->
+    <button class="menu-toggle" id="menu-toggle" aria-label="Abrir menú">☰</button>
+    <!-- Navegación -->
+    <nav class="nav" id="nav">
+        <ul class="nav-list">
+        <li class="nav-item dropdown">
+            <button class="nav-link dropdown-btn" id="dropdown-btn">
+            Productos <span class="arrow">▾</span>
+            </button>
+            <ul class="dropdown-menu" id="dropdown-menu">
+            <li><a href="index.html" data-categoria="todos" class="filter-link active">Ver todo en Productos</a></li>
+            <li><a href="index.html?cat=amigurumis" data-categoria="amigurumis" class="filter-link">Amigurumis</a></li>
+            <li><a href="index.html?cat=verano" data-categoria="verano" class="filter-link">Cápsula de verano</a></li>
+            <li><a href="index.html?cat=invierno" data-categoria="invierno" class="filter-link">Cápsula de invierno</a></li>
+            </ul>
+        </li>
+        <li class="nav-item">
+            <a href="#contacto" class="nav-link">Contacto</a>
+        </li>
+        </ul>
+    </nav>
+    </div>
+</header>
+
+<main class="main-container">
+    <!-- Ruta de navegación (se rellena con JS) -->
+    <div class="breadcrumb">
+    <a href="index.html">Inicio</a> / <span id="breadcrumb-categoria">Categoría</span> / <span id="breadcrumb-nombre">Producto</span>
+    </div>
+    <!-- Contenedor principal dividido en 2 columnas (Galería a la izq, Info a la der) -->
+    <section class="detalle-grid" id="detalle-contenedor">
+    
+    <!-- COLUMNA IZQUIERDA: GALERÍA DE FOTOS -->
+    <div class="galeria-container">
+        <!-- Tira de fotos chiquitas clicables -->
+        <div class="miniaturas-lista" id="miniaturas-container">
+        <!-- JS va a crear las etiquetas <img> acá adentro -->
+        </div>
+        <!-- Foto grande seleccionada -->
+        <div class="imagen-principal-wrapper">
+        <img id="imagen-principal" src="" alt="Foto del tejido">
+        </div>
+    </div>
+
+    <!-- COLUMNA DERECHA: DATOS, BOTONES Y DESCRIPCIÓN -->
+    <div class="info-container">
+        <span class="badge-detalle" id="producto-estado">En stock</span>
+        <h1 class="detalle-titulo" id="producto-titulo">Cargando...</h1>
+        <p class="detalle-precio" id="producto-precio">$0,00</p>
+
+        <!-- Botones de conversión directa (reemplazan al carrito de la web de referencia) -->
+        <div class="acciones-compra">
+        <a id="btn-whatsapp" href="#" target="_blank" class="btn-accion whatsapp">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/>
+        </svg>
+        <span>Consultar por Whatsapp</span>
+        </a>
+        <a href="https://www.instagram.com/tejidoydelirio.sn/" target="_blank" class="btn-accion instagram">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+        <span>Consultar por Instagram</span>
+        </a>
+        </div>
+
+        <!-- Bloque con todas las especificaciones técnicas del tejido -->
+        <div class="detalle-especificaciones">
+        <p id="producto-descripcion" class="desc-principal"></p>
+
+        <div class="spec-item">
+            <h3>Personalizaciones</h3>
+            <p id="producto-personalizaciones"></p>
+        </div>
+
+        <div class="spec-item">
+            <h3>Seña y pago</h3>
+            <p id="producto-pago"></p>
+        </div>
+
+        <div class="spec-item">
+            <h3>Tiempo de producción</h3>
+            <p id="producto-tiempo"></p>
+        </div>
+
+        <div class="spec-item">
+            <h3>Material</h3>
+            <p id="producto-material"></p>
+        </div>
+
+        <p class="nota-importante">
+            <strong>Importante:</strong> Las imágenes son ilustrativas. El diseño se mantiene según la propuesta original, salvo las modificaciones acordadas previamente.
+        </p>
+        </div>
+    </div>
+
+    </section>
+</main>
+
+<!--misma estructura que index.html-->
+<footer id="contacto" class="contacto-section">
+    <h2>¿Querés encargarnos un tejido o consultar stock?</h2>
+    <p>Escribinos directamente por cualquiera de nuestros canales:</p>
+    <div class="contacto-links">
+    <a href="https://wa.me/5493364023151?text=Hola!%20Vengo%20de%20la%20web%20y%20queria%20hacer%20una%20consulta" target="_blank" class="btn-contacto whatsapp">
+        WhatsApp
+    </a>
+    <a href="https://www.instagram.com/tejidoydelirio.sn/" target="_blank" class="btn-contacto instagram">
+        @tejidoydelirio.sn
+    </a>
+    </div>
+</footer>
+
+<!-- Cargamos primero los datos y después la lógica de esta página -->
+<script src="js/data.js"></script>
+<script src="js/producto.js"></script>
+
+</body>
+</html>

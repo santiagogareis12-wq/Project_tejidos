@@ -87,6 +87,17 @@ document.addEventListener("click", () => {
     dropdownMenu.classList.remove("show");
 });
 
-  // Carga inicial: mostrar todos los productos
-renderProductos(productos);
+// Carga inicial: revisa si viene una categoría filtrada desde producto.html (?cat=...)
+const paramsInicio = new URLSearchParams(window.location.search);
+const catInicial = paramsInicio.get("cat");
+
+if (catInicial && nombresCategorias[catInicial]) {
+    categoriaActual.textContent = nombresCategorias[catInicial];
+    filterLinks.forEach(l => {
+    l.classList.toggle("active", l.getAttribute("data-categoria") === catInicial);
+    });
+    renderProductos(productos.filter(p => p.categoria === catInicial));
+} else {
+    renderProductos(productos);
+}
 });
