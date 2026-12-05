@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+const productos = await obtenerProductos();
 const productosGrid = document.getElementById("productos-grid");
 const categoriaActual = document.getElementById("categoria-actual");
 const filterLinks = document.querySelectorAll(".filter-link");

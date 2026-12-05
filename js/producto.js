@@ -1,4 +1,5 @@
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", async () => {
+const productos = await obtenerProductos();
   // 1. Lógica del menú hamburguesa (igual que en app.js para que funcione en celular)
 const menuToggle = document.getElementById("menu-toggle");
 const nav = document.getElementById("nav");
