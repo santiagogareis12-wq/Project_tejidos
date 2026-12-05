@@ -89,4 +89,35 @@ const mensaje = `Hola! Vengo de la web y me interesa consultar por: ${producto.n
 const urlWhatsApp = `https://wa.me/${telefonoWhatsApp}?text=${encodeURIComponent(mensaje)}`;
 
 document.getElementById("btn-whatsapp").href = urlWhatsApp;
+
+// Arma el enlace dinámico de IG con el nombre del tejido
+  const btnInstagram = document.getElementById("btn-instagram");
+  const usuarioInstagram = "tejidoydelirio.sn";
+  const urlInstagram = `https://www.instagram.com/${usuarioInstagram}/`;
+  btnInstagram.href = urlInstagram;
+
+  btnInstagram.addEventListener("click", async (e) => {
+    e.preventDefault(); // Evita que cambie de pestaña antes de terminar de copiar
+
+    try {
+      await navigator.clipboard.writeText(mensaje);
+    } catch (err) {
+      // Respaldo por si algún navegador bloquea la API moderna
+      const areaTexto = document.createElement("textarea");
+      areaTexto.value = mensaje;
+      document.body.appendChild(areaTexto);
+      areaTexto.select();
+      document.execCommand("copy");
+      document.body.removeChild(areaTexto);
+    }
+
+    const textoOriginal = btnInstagram.innerHTML;
+    btnInstagram.textContent = "¡Mensaje copiado! Pegalo en el chat";
+    setTimeout(() => {
+      btnInstagram.innerHTML = textoOriginal;
+    }, 3000);
+
+    // Una vez copiado al portapapeles, abrimos Instagram en una pestaña nueva
+    window.open(urlInstagram, "_blank");
+  });
 });
